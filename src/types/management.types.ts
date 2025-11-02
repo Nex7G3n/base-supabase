@@ -564,3 +564,75 @@ export interface ClientFilters {
   created_from?: string;
   created_to?: string;
 }
+
+// ============================================================================
+// TIPOS PARA PRODUCTOS
+// ============================================================================
+
+export interface CategoryProduct {
+  id: string;
+  name: string;
+  description?: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  description?: string;
+  price: number;
+  stock: number;
+  image?: string;
+  category_id?: string;
+  created_at: string;
+  updated_at: string;
+  category_product?: CategoryProduct;
+}
+
+export interface CreateProductRequest {
+  name: string;
+  description?: string;
+  price: number;
+  stock: number;
+  image?: string;
+  category_id?: string;
+}
+
+export interface UpdateProductRequest {
+  name?: string;
+  description?: string;
+  price?: number;
+  stock?: number;
+  image?: string;
+  category_id?: string;
+}
+
+export interface ProductFilters {
+  search?: string;
+  min_price?: number;
+  max_price?: number;
+  min_stock?: number;
+  max_stock?: number;
+  category_id?: string;
+  created_from?: string;
+  created_to?: string;
+}
+
+export interface CreateCategoryProductRequest {
+  name: string;
+  description?: string;
+  is_active?: boolean;
+}
+
+export interface UpdateCategoryProductRequest {
+  name?: string;
+  description?: string;
+  is_active?: boolean;
+}
+
+export interface CategoryProductFilters {
+  search?: string;
+  is_active?: boolean;
+}

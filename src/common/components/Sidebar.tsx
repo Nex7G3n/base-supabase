@@ -12,7 +12,8 @@ import {
   DocumentTextIcon,
   ChartBarIcon,
   BuildingOfficeIcon,
-  UserIcon
+  UserIcon,
+  ShoppingBagIcon
 } from '@heroicons/react/24/outline';
 import { useAuthState } from '../../auth';
 import { ModuleManagementService } from '../../services/management/modules.service';
@@ -55,6 +56,8 @@ const moduleIcons: Record<string, React.ComponentType<any>> = {
   'organizacion': BuildingOfficeIcon,
   'clients': UserGroupIcon,
   'clientes': UserGroupIcon,
+  'products': ShoppingBagIcon,
+  'productos': ShoppingBagIcon,
 };
 
 const ModuleItem: React.FC<ModuleItemProps> = ({ module, level, isActive, onItemClick }) => {
@@ -286,6 +289,17 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         icon: 'clients',
         is_active: true,
         sort_order: 3,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: 'products',
+        name: 'Productos',
+        description: 'Gestión de productos',
+        path: '/products',
+        icon: 'products',
+        is_active: true,
+        sort_order: 4,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       }
